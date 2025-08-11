@@ -62,7 +62,7 @@ jobs:
             echo "✅ 找到D1数据库: $EXISTING_DB"
             DATABASE_ID=$EXISTING_DB
           else
-            CREATE_OUTPUT=$(npx wrangler d1 create cloudpaste-db 2>&1)
+            CREATE_OUTPUT=$(npx wrangler d1 create cloudpaste-db --location=apac 2>&1)
 
             if echo "$CREATE_OUTPUT" | grep -q "Successfully created DB"; then
               DATABASE_ID=$(echo "$CREATE_OUTPUT" | grep -oP "database_id = \"\K[^\"]+")
